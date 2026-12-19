@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>yH: The Director's Chair (19 Dec 2026)</title>
+<style>
+  :root{--bg:#14161b;--card:#1e2129;--line:#2e333e;--ink:#eef0f4;--mute:#9aa3b2;--gold:#f2b84b;--red:#ff6b6b;--green:#4cd59a;--blue:#6aa8ff}
+  *{box-sizing:border-box}
+  body{margin:0;font:16px/1.5 system-ui,Segoe UI,sans-serif;background:var(--bg);color:var(--ink)}
+  header{padding:16px 28px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:18px;flex-wrap:wrap;position:sticky;top:0;background:var(--bg);z-index:5}
+  header h1{margin:0;font-size:22px}
+  header .sub{color:var(--mute);font-size:14px}
+  nav{display:flex;gap:6px;flex-wrap:wrap;margin-left:auto}
+  nav button{background:var(--card);color:var(--ink);border:1px solid var(--line);padding:7px 11px;border-radius:8px;cursor:pointer;font-size:13px}
+  nav button.on{background:var(--gold);color:#111;border-color:var(--gold);font-weight:600}
+  .score{font-weight:700;color:var(--gold);font-size:18px}
+  main{max-width:1100px;margin:0 auto;padding:24px 28px 80px}
+  section{display:none}section.on{display:block}
+  h2{margin:0 0 4px;font-size:26px}
+  .time{color:var(--mute);margin-bottom:18px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 20px;margin:14px 0}
+  .say{background:#2b2410;border:2px solid var(--gold);border-radius:14px;padding:16px 20px;margin:14px 0;font-size:22px;line-height:1.4}
+  .say b:first-child{color:var(--gold);font-size:14px;letter-spacing:.08em;display:block;margin-bottom:4px}
+  .teach{border-left:4px solid var(--blue);padding:6px 14px;color:#cfd8e6;margin:10px 0;font-size:15px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+  .tool h3{margin:0 0 8px;font-size:17px}
+  .tool ul{margin:0;padding-left:18px}.tool li{margin:3px 0}
+  .btn{background:var(--gold);color:#111;border:0;padding:9px 14px;border-radius:9px;font-weight:600;cursor:pointer;font-size:14px;margin:4px 6px 4px 0}
+  .btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+  .btn.green{background:var(--green)}.btn.red{background:var(--red)}
+  .big{font-size:28px;font-weight:700;line-height:1.3;margin:8px 0}
+  .model{color:var(--green);font-size:18px}
+  .mute{color:var(--mute)}
+  .timer{font-variant-numeric:tabular-nums;font-size:34px;font-weight:700;color:var(--gold)}
+  .chk label{display:block;padding:6px 8px;border-radius:8px;cursor:pointer}
+  .chk label:hover{background:#262a34}
+  .twist{background:#2a1620;border:2px solid var(--red);border-radius:14px;padding:14px 18px;font-size:20px;margin:12px 0;display:none}
+  table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+  .toast{position:fixed;bottom:20px;right:20px;background:var(--green);color:#111;padding:10px 16px;border-radius:10px;font-weight:600;display:none}
+  .row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  .opts button{background:#262a34;color:var(--ink);border:1px solid var(--line);padding:10px 14px;border-radius:10px;margin:4px;font-size:17px;cursor:pointer}
+  .opts button.ok{background:var(--green);color:#111}.opts button.no{background:var(--red);color:#111}
+  .old{color:#ffb4b4}.new{color:var(--green);font-weight:600}
+</style>
+</head>
+<body>
+<header>
+  <div><h1>🏢 The Director's Chair</h1><div class="sub">yH · Sat 19 Dec 2026 · 50 min · Leading the Singapore team</div></div>
+  <div class="score">⭐ Director Rating: <span id="score">0</span></div>
+  <nav id="nav"></nav>
+</header>
+<main>
+
+<!-- 1 WARM-UP -->
+<section id="s1" class="on">
+  <h2>1 · Check-in + Director's Dilemmas</h2><div class="time">00:00 – 06:00 · warm-up</div>
+  <div class="say"><b>🗣 SAY</b>"How was the rest of your wife's visit? Did her boss enjoy Tokyo?" <span class="mute" style="font-size:16px">(She stayed until Tuesday. Listen for <b>bring → brought</b>!)</span></div>
+  <div class="say"><b>🗣 SAY</b>"Today you're in the director's chair. You'll get real Singapore problems thrown at you, and I'm scoring how you <i>sound</i> as a leader. First, quick dilemmas. Which would you choose, and why?"</div>
+  <div class="card">
+    <div class="mute">Dilemma <span id="dN">1</span>/6</div>
+    <div class="big" id="dQ"></div>
+    <button class="btn" onclick="dil(1)">Next dilemma ▶</button>
+    <button class="btn ghost" onclick="copyImg('DIRECTOR\'S DILEMMAS',[DIL[dI]],'Answer with: I\'d rather… / I\'d go with… because…')">🖼 Copy as image</button>
+    <button class="btn ghost" onclick="copyTxt('🏢 DIRECTOR\'S DILEMMA\n'+DIL[dI]+'\n\n→ I\'d rather… / I\'d go with… because…')">📋 Copy text</button>
+  </div>
+  <div class="teach">Push for <b>"I'd rather X than Y, because…"</b>. Follow up with <i>"Has that ever actually happened to you?"</i> to get a past-tense story. Note any slips for the Director's Cut.</div>
+</section>
+
+<!-- 2 VOCAB RECALL -->
+<section id="s2">
+  <h2>2 · Last Week's Words: Rapid Recall</h2><div class="time">06:00 – 12:00 · from the 13 Dec portfolio-career article</div>
+  <div class="say"><b>🗣 SAY</b>"Last week's article had some great words. Let's see what stuck. Pick the word that fits, then use it in a sentence about <i>your</i> new job."</div>
+  <div class="card">
+    <div class="mute">Card <span id="vN">1</span>/9</div>
+    <div class="big" id="vQ"></div>
+    <div class="opts" id="vO"></div>
+    <div class="say" id="vFollow" style="display:none"></div>
+    <button class="btn" onclick="vNext()">Next ▶</button>
+    <button class="btn ghost" onclick="copyImg('LAST WEEK\'S WORDS',[VOC[vI].q.replace('___','_______'),'',VOC[vI].o.map((x,i)=>'ABCD'[i]+') '+x).join('    ')],'Pick one, then use it about YOUR job')">🖼 Copy card as image</button>
+  </div>
+  <div class="teach">The point isn't the quiz, it's the <b>follow-up question</b>. Give a point only when he uses the word naturally in his own sentence.</div>
+  <button class="btn green" onclick="add(1)">+1 ⭐ (used it well)</button>
+</section>
+
+<!-- 3 DIRECTOR'S CUT -->
+<section id="s3">
+  <h2>3 · Director's Cut: Your Own Words, Upgraded</h2><div class="time">12:00 – 18:00 · real lines from 13 Dec</div>
+  <div class="say"><b>🗣 SAY</b>"These are real things you said last week. Everyone understood you, but a director would say them more sharply. Can you spot what to upgrade before I show you?"</div>
+  <div class="card">
+    <div class="mute">Line <span id="cutN">1</span>/7</div>
+    <div class="big old" id="cutQ"></div>
+    <details id="cutD"><summary class="mute">Show the upgrade</summary><div class="model big new" id="cutA"></div><div class="mute" id="cutWhy"></div></details>
+    <button class="btn" onclick="cutNext()">Next ▶</button>
+    <button class="btn ghost" onclick="copyImg('DIRECTOR\'S CUT',['❌ '+CUT[cutI][0],'','✅ ________________________'],'How would a director say it?')">🖼 Copy (without answer)</button>
+    <button class="btn ghost" onclick="copyImg('DIRECTOR\'S CUT',['❌ '+CUT[cutI][0],'','✅ '+CUT[cutI][1],'','💡 '+CUT[cutI][2]],'')">🖼 Copy (with answer)</button>
+  </div>
+  <div class="teach">⚠ <b>"Technically…"</b>: he started sentences with it 6+ times last week as a filler, like <i>"eto…"</i>. Point it out kindly and give him alternatives: <b>"Actually… / To be honest… / Well, in short…"</b>. Make it a running joke: <b>−1 ⭐ every time he says "technically" today!</b> <button class="btn red" onclick="add(-1)">−1 "technically" 😄</button></div>
+</section>
+
+<!-- 4 PHRASEBOOK -->
+<section id="s4">
+  <h2>4 · The Director's Phrasebook</h2><div class="time">18:00 – 26:00 · the teaching bit</div>
+  <div class="say"><b>🗣 SAY</b>"In Japanese you soften with politeness levels. In English, directors do it with grammar: they <i>step back</i> to sound softer, but still decisive. Look."</div>
+  <div class="card">
+    <h3 style="margin-top:0">🔑 Diplomatic distance</h3>
+    <table>
+      <tr><th>Direct (sounds harsh)</th><th>Diplomatic (sounds like a director)</th><th>The trick</th></tr>
+      <tr><td>I want to talk to you.</td><td>I <b>was wondering if</b> we could have a quick chat.</td><td>Past continuous = softer</td></tr>
+      <tr><td>This is a problem.</td><td>This <b>could be a bit of</b> a problem.</td><td>Modal + "a bit"</td></tr>
+      <tr><td>It's a bad idea.</td><td><b>I'm not sure</b> it's the best idea.</td><td>Negative + positive word</td></tr>
+      <tr><td>We should delay.</td><td><b>Wouldn't it make more sense</b> to delay?</td><td>Negative question</td></tr>
+      <tr><td>No.</td><td><b>I'm afraid</b> that's not going to work for us.</td><td>"I'm afraid" cushion</td></tr>
+    </table>
+    <button class="btn ghost" onclick="copyImg('DIPLOMATIC DISTANCE',['I want to talk → I was wondering if we could have a quick chat','This is a problem → This could be a bit of a problem','It\'s a bad idea → I\'m not sure it\'s the best idea','We should delay → Wouldn\'t it make more sense to delay?','No → I\'m afraid that\'s not going to work for us'],'Step BACK in grammar = sound softer')">🖼 Copy table as image</button>
+  </div>
+  <div class="teach">Japanese link: ask him <i>"Which keigo level would each of these be?"</i> He'll get the concept instantly. Then go through the 4 boxes. He picks <b>one phrase from each</b> and uses it about the Singapore handover.</div>
+  <div class="grid" id="tools"></div>
+  <button class="btn ghost" onclick="copyImg('THE DIRECTOR\'S PHRASEBOOK',TOOLS.flatMap(t=>[t.icon+' '+t.name.toUpperCase(),...t.p.map(x=>'   • '+x)]),'Pick one from each box!')">🖼 Copy whole phrasebook as image</button>
+  <h3 style="margin-top:26px">⚡ Quick-fire: Blunt → Boardroom <span class="mute" style="font-size:14px">(do 4–6 cards, 45 sec each)</span></h3>
+  <div class="card">
+    <div class="row"><span class="mute">Card <span id="bN">1</span>/10</span><span class="timer" id="bT">45</span>
+      <button class="btn ghost" onclick="startTimer('bT',45)">⏱ Start</button></div>
+    <div class="big" id="bQ" style="color:var(--red)"></div>
+    <button class="btn ghost" onclick="copyImg('BLUNT → BOARDROOM',['😠 '+BLUNT[bI][0]],'Say it like a director. 45 seconds!')">🖼 Copy card as image</button>
+    <details style="margin-top:10px"><summary class="mute">Model answer</summary><div class="model" id="bA"></div></details>
+    <div style="margin-top:12px" class="chk">
+      <label><input type="checkbox" class="bp"> Meaning kept +1</label>
+      <label><input type="checkbox" class="bp"> Softener (would / could / I'm afraid / a bit / was wondering) +1</label>
+      <label><input type="checkbox" class="bp"> Phrasebook phrase +1</label>
+    </div>
+    <button class="btn green" onclick="bScore()">✔ Bank points &amp; next ▶</button>
+  </div>
+</section>
+
+<!-- 5 CRISIS ROOM -->
+<section id="s5">
+  <h2>5 · The Singapore Crisis Room</h2><div class="time">26:00 – 44:00 · role-play, 2–3 crises</div>
+  <div class="say"><b>🗣 SAY</b>"It's February. You're back in Singapore, you're the Director now, and your phone is ringing. 60 seconds to think, then I'm in your office. Watch out for plot twists."</div>
+  <div class="row">
+    <button class="btn" onclick="crisis()">🚨 Draw a crisis</button>
+    <button class="btn red" onclick="twist()">🎲 Plot twist!</button>
+    <span class="timer" id="cT">60</span><button class="btn ghost" onclick="startTimer('cT',60)">⏱ 60s prep</button>
+  </div>
+  <div class="twist" id="tw"></div>
+  <div id="cBox" class="card" style="display:none">
+    <div class="big" id="cTitle"></div>
+    <div id="cSit" style="font-size:19px"></div>
+    <button class="btn ghost" onclick="copyImg('🚨 CRISIS: '+CRISES[cI].t.toUpperCase(),wrap(CRISES[cI].s,60).concat(['','🎯 Your goal: '+CRISES[cI].g]),'60 seconds to prepare…')">🖼 Copy crisis as image</button>
+    <button class="btn ghost" onclick="copyTxt('🚨 CRISIS: '+CRISES[cI].t+'\n'+CRISES[cI].s+'\n🎯 Your goal: '+CRISES[cI].g)">📋 Copy text</button>
+    <div class="mute" style="margin-top:8px">🎭 You play: <b id="cRole"></b></div>
+    <div class="say" id="cSay"></div>
+    <div class="card" style="background:#191c23"><b>Escalate with (once he's comfortable):</b><ul id="cEsc"></ul></div>
+    <div class="chk"><b>Tick the target phrases he uses (+1 each):</b><div id="cChk"></div></div>
+    <button class="btn green" onclick="cScore()">✔ Bank points</button>
+  </div>
+  <div class="teach">Stay in character with no corrections. Write down his best line and 2 slips. Afterwards, replay one of his lines and upgrade it together (2 min).</div>
+</section>
+
+<!-- 6 WRAP -->
+<section id="s6">
+  <h2>6 · That's a Wrap</h2><div class="time">44:00 – 50:00</div>
+  <div class="say"><b>🗣 SAY</b>"Your Director Rating today: <span id="finalScore">0</span> ⭐. Which 3 phrases are you going to steal for your first week in Singapore?"</div>
+  <div class="card">
+    <h3 style="margin-top:0">🎬 Today's 3 upgrades from his own mouth</h3>
+    <p><input id="u1" class="inp" placeholder="1. he said … → better: …"></p>
+    <p><input id="u2" class="inp" placeholder="2. …"></p>
+    <p><input id="u3" class="inp" placeholder="3. …"></p>
+    <button class="btn ghost" onclick="wrapCard()">🖼 Copy wrap-up + homework as image</button>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">📝 Homework: "Hello, Singapore"</h3>
+    <p>Write the <b>first email to your Singapore team</b> as their new Director (6–8 sentences): introduce yourself, say what you've been working on in Japan, and share 1–2 priorities for the next 3 months. Use <b>3 Phrasebook phrases</b>, <b>1 diplomatic-distance structure</b>, and <b>1 word from last week</b> (juggling, bits and pieces, wear many hats…). It's real, so he can actually use it!</p>
+  </div>
+</section>
+</main>
+<div class="toast" id="toast">Copied ✔</div>
+<style>.inp{width:100%;padding:8px;background:#111;color:#fff;border:1px solid var(--line);border-radius:8px}</style>
+
+<script>
+let tH={};
+const SECTIONS=['1 Warm-up','2 Last week','3 Director\'s Cut','4 Phrasebook','5 Crisis Room','6 Wrap'];
+const nav=document.getElementById('nav');
+SECTIONS.forEach((s,i)=>{const b=document.createElement('button');b.textContent=s;b.onclick=()=>go(i+1);if(!i)b.className='on';nav.appendChild(b)});
+function go(n){document.querySelectorAll('section').forEach((s,i)=>s.classList.toggle('on',i==n-1));[...nav.children].forEach((b,i)=>b.classList.toggle('on',i==n-1));document.getElementById('finalScore').textContent=score;scrollTo(0,0)}
+let score=0;function add(n){score+=n;document.getElementById('score').textContent=score;toast((n>0?'+':'')+n+' ⭐')}
+
+/* Dilemmas */
+const DIL=["In your first month, change things quickly, or watch and listen for 3 months first?","Run Singapore with a team you inherited, or hire a brand-new team?","A brilliant employee who's always late, or an average one who's always early?","Give a speech at the Chinese New Year party, or negotiate with your angriest client?","Be respected but feared, or liked but not taken seriously?","Never answer emails again, or never attend a meeting again?"];
+let dI=0;function dil(s){dI=(dI+s+DIL.length)%DIL.length;document.getElementById('dQ').textContent=DIL[dI];document.getElementById('dN').textContent=dI+1}
+dil(0);
+
+/* Vocab recall from 13 Dec */
+const VOC=[
+ {q:"I'm ___ HR, marketing and the numbers for Singapore at the same time.",o:["juggling","grafting","attesting","dropping in"],a:0,f:"What are YOU juggling right now?"},
+ {q:"Being a country director is not for the ___.",o:["bits and pieces","faint-hearted","grafter","bleak"],a:1,f:"What's the hardest part of your job that's 'not for the faint-hearted'?"},
+ {q:"Gig work has good and bad sides. It's swings and ___.",o:["slides","roundabouts","seesaws","circles"],a:1,f:"Moving from Singapore to Japan for onboarding: swings and roundabouts? Why?"},
+ {q:"\"This launch will take longer than we think.\" \"I can ___ to that. It happened last year too.\"",o:["attest","adjust","adapt","attend"],a:0,f:"Tell me something about the food business you can attest to from experience."},
+ {q:"She's a real ___: she works harder than anyone in the office.",o:["juggler","grafter","drop-in","hat"],a:1,f:"Who's the biggest grafter on your new team?"},
+ {q:"With the weak yen, the outlook for some importers looks ___.",o:["bleak","faint","bits","bright-hearted"],a:0,f:"Paint me a bleak picture, then a bright one, for Japanese food in Singapore."},
+ {q:"My first week was mostly ___: small tasks, logins, meetings, paperwork.",o:["swings and roundabouts","bits and pieces","faint-hearted","wearing hats"],a:1,f:"What bits and pieces filled your first week?"},
+ {q:"In a small team, the director has to wear many ___.",o:["hats","shoes","jackets","faces"],a:0,f:"Name three hats you'll wear in Singapore."},
+ {q:"Gig work is easy to ___ and out of, but leadership roles aren't.",o:["drop in","attest","graft","juggle"],a:0,f:"Did you drop into your new role, or was it a long process?"}];
+let vI=0;function vShow(){const v=VOC[vI];vN.textContent=vI+1;vQ.textContent=v.q;vFollow.style.display='none';
+ vO.innerHTML=v.o.map((o,i)=>`<button onclick="vPick(${i},this)">${'ABCD'[i]}) ${o}</button>`).join('')}
+function vPick(i,el){const v=VOC[vI];[...vO.children].forEach((b,j)=>{if(j==v.a)b.className='ok'});if(i!=v.a)el.className='no';vFollow.innerHTML='<b>🗣 SAY</b>"'+v.f+'"';vFollow.style.display='block'}
+function vNext(){vI=(vI+1)%VOC.length;vShow()}
+vShow();
+
+/* Director's cut: his real lines 13 Dec */
+const CUT=[
+ ["We bring her to the restaurant and eat together.","We took her out to a restaurant for dinner.","Past tense: bring → brought. 'Take someone out' is more natural for hosting a guest."],
+ ["Because she never been there, so I bring her to there.","She'd never been there, so I took her.","Past perfect (she'd never been) + no 'to there'. Also: don't use 'because' and 'so' together."],
+ ["She and my wife is working in the retail industry.","She and my wife both work in retail.","Two people = 'work'. 'Both' sounds natural."],
+ ["Nothing so much special.","Nothing special, really. / Not much, to be honest.","Remove 'so much'. Very common Japanese transfer."],
+ ["I really start putting my ideas to the next few months planning.","I've started feeding my ideas into the plan for the next few months.","Present perfect for 'recently started'. 'Feed ideas into a plan' is a strong collocation."],
+ ["Technically I already the board member over to Singapore.","I already sit on the board of the Singapore entity.","'Sit on the board of…' is the fixed phrase. And no 'technically'!"],
+ ["I need to help them to create the future plans… the direction for the local stuff.","I'm helping them set the strategic direction for the local staff.","'Set the direction'. And watch out: stuff (things) ≠ staff (people)!"]];
+let cutI=0;function cutShow(){cutN.textContent=cutI+1;cutQ.textContent='"'+CUT[cutI][0]+'"';cutA.textContent='"'+CUT[cutI][1]+'"';cutWhy.textContent='💡 '+CUT[cutI][2];cutD.open=false}
+function cutNext(){cutI=(cutI+1)%CUT.length;cutShow()}
+cutShow();
+
+/* Phrasebook */
+const TOOLS=[
+ {icon:'💬',name:'Breaking bad news',p:["I'm afraid we're going to have to…","I won't sugar-coat it: …","This isn't the news we wanted, but…","I'd rather you heard it from me."]},
+ {icon:'🤝',name:'Delegating',p:["I'd like you to take ownership of…","Could you run point on this?","Keep me in the loop.","I trust your judgement on this one."]},
+ {icon:'🛑',name:'Pushing back',p:["I see where you're coming from, but…","Let me play devil's advocate for a second.","I'm not sure that's the best use of our resources.","That's a non-starter for us, I'm afraid."]},
+ {icon:'🎯',name:'Making the call',p:["Here's what we're going to do.","Let's park that for now.","We'll circle back on this on Friday.","The buck stops with me."]}];
+document.getElementById('tools').innerHTML=TOOLS.map(t=>`<div class="card tool"><h3>${t.icon} ${t.name}</h3><ul>${t.p.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+/* Blunt */
+const BLUNT=[
+ ["Your sales report is bad.","I think the report could be a bit stronger, particularly the numbers section."],
+ ["No. We don't have money for that.","I'm afraid that's not in the budget this quarter. Let's park it and revisit in Q2."],
+ ["You're late again.","I've noticed timing has slipped a few times recently. Is everything okay?"],
+ ["Do it by Friday.","Would it be possible to have this wrapped up by Friday?"],
+ ["Your idea won't work.","I see where you're coming from, but I'm not sure it would work in practice."],
+ ["I don't want to talk about this now.","Let's park that for now and circle back next week."],
+ ["Stop talking.","Sorry, let me just jump in there for a second."],
+ ["Tell me what's happening.","Could you keep me in the loop as things develop?"],
+ ["That's your problem, not mine.","I'd like you to take ownership of this. I trust your judgement."],
+ ["You made a mistake.","It looks like something may have gone wrong here. Let's figure out what happened."]];
+let bI=0;function bShow(){bQ.textContent='"'+BLUNT[bI][0]+'"';bA.textContent=BLUNT[bI][1];bN.textContent=bI+1;document.querySelectorAll('.bp').forEach(c=>c.checked=false);document.querySelector('#s4 details').open=false;resetTimer('bT',45)}
+function bScore(){const n=[...document.querySelectorAll('.bp')].filter(c=>c.checked).length;if(n)add(n);bI=(bI+1)%BLUNT.length;bShow()}
+bShow();
+
+/* Crises: his Singapore role */
+const CRISES=[
+ {t:"The Handover Clash",s:"The outgoing country manager (still in the company, moving back to Japan) tells the local team to ignore your new 3-month plan and 'keep doing what works'.",g:"Stay respectful, protect the relationship, but make it clear the plan is going ahead.",r:"Mr. Sato, the outgoing country manager",say:"\"Look, I built this business. The team trusts me. Your plan changes too much, too fast. I told them to wait.\"",esc:["\"You've been here two months. I've been here eight years.\"","\"HQ will listen to me, not you.\"","\"Fine. But if sales drop, that's on you.\""],ph:["I see where you're coming from","I was wondering if…","Here's what we're going to do","The buck stops with me","Keep me in the loop"]},
+ {t:"The Catering Catastrophe",s:"6:30 a.m. A shipment of Japanese ingredients is stuck at customs. 200 corporate catering boxes are due at a big client's event at 11:30.",g:"Calm the client, take responsibility, and agree a realistic plan B.",r:"Ms. Tan, events manager at your biggest corporate client",say:"\"I've just heard there's a 'supply issue'. I have 200 guests and the CEO arriving at 11:30. Tell me this isn't happening.\"",esc:["\"This is unacceptable. I recommended you!\"","\"I want a full refund. And a discount next time.\"","\"Why am I hearing this from my assistant and not from you?\""],ph:["I won't sugar-coat it","I'm afraid…","Here's what we're going to do","I'd rather you heard it from me","The buck stops with me"]},
+ {t:"HQ Wants Cuts",s:"Tokyo HQ calls: because of the weak yen, they want a 15% cost cut in Singapore before the new financial year. Your team doesn't know yet.",g:"Push back on HQ where you can, then tell your team in a way that keeps morale up.",r:"HQ finance director (part 1) → worried team member (part 2)",say:"\"The numbers are bleak. We need 15% out of Singapore by April. It's not up for discussion.\"",esc:["(HQ) \"Can you have a plan on my desk by Monday?\"","(Team member) \"Are people going to lose their jobs?\"","(Team member) \"Why weren't we told earlier?\""],ph:["That's a non-starter","I'm not sure that's the best use of our resources","This isn't the news we wanted, but…","Let me play devil's advocate","Let's circle back"]},
+ {t:"The Ghosting Freelancer",s:"Your freelance marketing agency (gig workers!) has missed two deadlines for the Chinese New Year campaign. Launch is in 9 days.",g:"Be firm but fair. Get a clear commitment, or decide to replace them.",r:"Jay, freelance marketing lead",say:"\"Hey! Sorry, sorry. I'm juggling a few clients right now. It'll be ready soon, promise.\"",esc:["\"Soon means, like… next week-ish?\"","\"Honestly, the brief kept changing.\"","\"If you want it faster, it'll cost more.\""],ph:["I'm afraid…","I'd like you to take ownership of…","Would it be possible…","Here's what we're going to do","That's a non-starter"]},
+ {t:"The Wild Pitch",s:"A very enthusiastic junior marketer pitches an expensive idea: a giant 'Ugly Bento' pop-up store on Orchard Road, just like Don Don Donki.",g:"Say no to the cost without killing their motivation. Find something to keep.",r:"Robin, an excited junior marketer",say:"\"Picture this: a giant bento box on Orchard Road! People queue round the block! TikTok goes crazy! We'll be the next Donki!\"",esc:["\"But Donki did it and it worked!\"","\"Can I at least present it to HQ?\"","\"So you don't believe in me?\""],ph:["Let me play devil's advocate","I'm not sure that's the best use of our resources","I see where you're coming from","Could you run point on…","Let's park that for now"]},
+ {t:"The CNY Speech",s:"Chinese New Year party, early February. The team doesn't know you well yet. The MC hands you the microphone with no warning: 'A few words from our new Director!'",g:"60-second speech: thank the team, one personal touch, one priority for the year, and a toast.",r:"The MC, then a cheeky team member",say:"\"Everyone, please welcome our new Director! A few words? Take it away!\"",esc:["(Team member) \"So… are things going to change a lot?\"","(Team member) \"What do you miss most about Japan?\"","(MC) \"And your wish for the Year of the Horse?\""],ph:["I'd like to thank…","Here's what we're going to do","I'm not sure I deserve…","Let's…","Cheers / Here's to…"]}];
+const TWISTS=["😳 Plot twist: this person is the CEO's nephew.","🎥 Plot twist: you're on a live video call with HQ watching.","⏱ Plot twist: 30 seconds to wrap this up. Go!","❓ Plot twist: for 20 seconds you can only ask questions.","🗣 Plot twist: you must use one of last week's words (juggling, bleak, attest…).","🤐 Plot twist: you've just found out they were right all along.","🍶 Plot twist: you're having this conversation at an izakaya after two beers."];
+let cI=-1;
+function crisis(){cI=(cI+1)%CRISES.length;const c=CRISES[cI];cBox.style.display='block';tw.style.display='none';
+ cTitle.textContent='🚨 '+c.t;cSit.innerHTML=c.s+'<br><b style="color:var(--green)">🎯 His goal:</b> '+c.g;cRole.textContent=c.r;cSay.innerHTML='<b>🗣 SAY (in character)</b>'+c.say;
+ cEsc.innerHTML=c.esc.map(e=>'<li style="font-size:18px;margin:4px 0">'+e+'</li>').join('');cChk.innerHTML=c.ph.map(p=>`<label><input type="checkbox" class="cp"> ${p}</label>`).join('');resetTimer('cT',60)}
+function twist(){tw.textContent=TWISTS[Math.floor(Math.random()*TWISTS.length)];tw.style.display='block'}
+function cScore(){const n=[...document.querySelectorAll('.cp')].filter(c=>c.checked).length;if(n)add(n);document.querySelectorAll('.cp').forEach(c=>c.checked=false)}
+
+/* Timer */
+function startTimer(id,s){clearInterval(tH[id]);let t=s;const el=document.getElementById(id);el.textContent=t;el.style.color='var(--gold)';tH[id]=setInterval(()=>{t--;el.textContent=t;if(t<=10)el.style.color='var(--red)';if(t<=0)clearInterval(tH[id])},1000)}
+function resetTimer(id,s){clearInterval(tH[id]);const el=document.getElementById(id);el.textContent=s;el.style.color='var(--gold)'}
+
+/* Canvas copy */
+function toast(m){const t=document.getElementById('toast');t.textContent=m;t.style.display='block';clearTimeout(t._h);t._h=setTimeout(()=>t.style.display='none',1400)}
+function copyTxt(s){navigator.clipboard.writeText(s).then(()=>toast('Text copied ✔'))}
+function wrap(s,n){const w=s.split(' ');const out=[];let l='';w.forEach(x=>{if((l+' '+x).trim().length>n){out.push(l.trim());l=x}else l+=' '+x});if(l.trim())out.push(l.trim());return out}
+function copyImg(title,lines,foot){
+ const W=1200,pad=50,lh=44;let all=[];lines.forEach(l=>wrap(l,58).forEach((x,i)=>all.push(i&&l.startsWith('   ')?'     '+x:x)));
+ const H=pad*2+90+all.length*lh+(foot?70:0);const c=document.createElement('canvas');c.width=W;c.height=H;const g=c.getContext('2d');
+ g.fillStyle='#14161b';g.fillRect(0,0,W,H);g.fillStyle='#f2b84b';g.fillRect(0,0,W,10);
+ g.font='bold 40px Segoe UI, sans-serif';g.fillText(title,pad,pad+40);
+ g.font='32px Segoe UI, sans-serif';g.fillStyle='#eef0f4';all.forEach((l,i)=>g.fillText(l,pad,pad+110+i*lh));
+ if(foot){g.font='italic 28px Segoe UI, sans-serif';g.fillStyle='#9aa3b2';g.fillText(foot,pad,H-pad+5)}
+ c.toBlob(b=>navigator.clipboard.write([new ClipboardItem({'image/png':b})]).then(()=>toast('Image copied ✔ paste into canvas'),()=>{const a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='canvas.png';a.click()}))}
+function wrapCard(){const u=['u1','u2','u3'].map(i=>document.getElementById(i).value).filter(Boolean);
+ copyImg("🏢 THAT'S A WRAP · Rating: "+score+" ⭐",[...u,'','📝 HOMEWORK: "Hello, Singapore"','Your first email to the Singapore team as Director (6–8 sentences).','Use 3 Phrasebook phrases + 1 diplomatic-distance structure','+ 1 word from last week.'],'You can actually send it in February!')}
+document.addEventListener('keydown',e=>{if(e.target.tagName==='INPUT')return;if(e.key>='1'&&e.key<='6')go(+e.key)});
+</script>
+</body>
+</html>
